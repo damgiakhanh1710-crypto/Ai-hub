@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+  <meta name="theme-color" content="#05070d">
+  <meta name="description" content="AI HUB: discover, compare and organize AI tools in one place.">
+
+  <title>AI HUB | Discover and organize AI tools</title>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div data-navbar></div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Your hub for AI tools</span>
+
+        <h1 class="hero__title">
+          Discover, compare and organize
+          <span class="gradient-text">the best AI tools</span>.
+        </h1>
+
+        <p class="hero__lead">
+          Browse a curated directory, keep your own prompts and notes,
+          and read practical guides, all in one fast, mobile-friendly place.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="pages/directory.html">
+            Explore the Directory
+          </a>
+
+          <a class="btn" href="pages/workspace.html">
+            Open Workspace
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section__title">Everything in one place</h2>
+
+        <p class="section__lead">
+          Four tools that work together. Start anywhere.
+        </p>
+
+        <div class="grid grid--cards">
+          <a class="card" href="pages/directory.html">
+            <span class="card__icon" aria-hidden="true">D</span>
+            <h3 class="card__title">AI Directory</h3>
+            <p class="card__text">
+              Search and filter AI tools by category and pricing,
+              with links to each official site.
+            </p>
+          </a>
+
+          <a class="card" href="pages/workspace.html">
+            <span class="card__icon" aria-hidden="true">W</span>
+            <h3 class="card__title">AI Workspace</h3>
+            <p class="card__text">
+              Save prompts, notes and your favorite tools.
+              Everything stays on your device.
+            </p>
+          </a>
+
+          <a class="card" href="pages/reviews.html">
+            <span class="card__icon" aria-hidden="true">R</span>
+            <h3 class="card__title">Reviews</h3>
+            <p class="card__text">
+              Write personal reviews saved only on your device.
+              They are not public community reviews.
+            </p>
+          </a>
+
+          <a class="card" href="pages/guides.html">
+            <span class="card__icon" aria-hidden="true">G</span>
+            <h3 class="card__title">Guides</h3>
+            <p class="card__text">
+              Clear, practical guides to help you pick and use AI tools well.
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        AI HUB. Tool details link to official sources;
+        always check pricing on the official site.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/components/navbar.js" defer></script>
+</body>
+</html>
