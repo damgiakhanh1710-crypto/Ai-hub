@@ -1,0 +1,155 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070d">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="AI HUB component development preview.">
+
+  <title>Components Preview | AI HUB</title>
+
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components/shared.css">
+
+  <style>
+    body {
+      min-height: 100vh;
+      background: #05070d;
+      color: #e8eef8;
+    }
+
+    .preview-shell {
+      width: min(100% - 32px, 900px);
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+
+    .preview-header {
+      margin-bottom: 28px;
+    }
+
+    .preview-header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 5vw, 38px);
+    }
+
+    .preview-header p {
+      color: #8b9bb2;
+      line-height: 1.6;
+    }
+
+    #test-status {
+      padding: 14px 16px;
+      margin: 20px 0;
+      border: 1px solid #263449;
+      border-radius: 12px;
+      background: #0c111d;
+      color: #8b9bb2;
+      line-height: 1.5;
+    }
+
+    #test-status[data-state="success"] {
+      border-color: #34d399;
+      color: #34d399;
+    }
+
+    #test-status[data-state="error"] {
+      border-color: #fb7185;
+      color: #fb7185;
+    }
+
+    .preview-panel {
+      padding: 18px;
+      margin-top: 18px;
+      border: 1px solid #202b3c;
+      border-radius: 16px;
+      background: #0c111d;
+    }
+
+    .preview-panel h2 {
+      margin: 0 0 14px;
+      font-size: 17px;
+    }
+
+    #test-results {
+      display: grid;
+      gap: 10px;
+    }
+
+    .test-row {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid #202b3c;
+      border-radius: 9px;
+      background: #080d16;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .test-pass strong {
+      color: #34d399;
+    }
+
+    .test-fail strong {
+      color: #fb7185;
+    }
+
+    .test-row small {
+      grid-column: 2;
+      color: #fb7185;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-note {
+      margin-top: 22px;
+      color: #8b9bb2;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="preview-shell">
+    <header class="preview-header">
+      <h1>AI HUB Components</h1>
+      <p>
+        Stage 2 — Batch 1. Internal development and core utility tests.
+      </p>
+    </header>
+
+    <section
+      id="test-status"
+      data-state="loading"
+      role="status"
+      aria-live="polite"
+    >
+      Loading component tests...
+    </section>
+
+    <section class="preview-panel">
+      <h2>Core utility test results</h2>
+      <div id="test-results" aria-live="polite">
+        <p>Waiting for JavaScript modules...</p>
+      </div>
+    </section>
+
+    <p class="preview-note">
+      This page is an internal development preview. It is not part of the
+      public navigation.
+    </p>
+  </main>
+
+  <script src="../js/components/navbar.js"></script>
+  <script type="module" src="../js/pages/components-preview.js"></script>
+</body>
+</html>
