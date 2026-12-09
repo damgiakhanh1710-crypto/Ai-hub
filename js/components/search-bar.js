@@ -9,6 +9,7 @@ import {
   emit,
   debounce,
   createScope,
+  uid,
   warn
 } from "../core/core.js";
 
@@ -43,11 +44,11 @@ export function createSearchBar({
       ? Math.max(1, Math.min(200, maxLength))
       : DEFAULT_MAX_LENGTH;
 
-    let currentValue = typeof value === "string"
+    const initialValue = typeof value === "string"
       ? value.slice(0, safeMaxLength)
       : "";
 
-    let lastEmittedQuery = normalizeQuery(currentValue);
+    let lastEmittedQuery = normalizeQuery(initialValue);
     let isComposing = false;
     let destroyed = false;
 
@@ -56,8 +57,8 @@ export function createSearchBar({
       "data-search-bar": ""
     });
 
-    const labelId = `ah-search-label-${Math.random().toString(36).slice(2, 10)}`;
-    const inputId = `ah-search-input-${Math.random().toString(36).slice(2, 10)}`;
+    const labelId = uid("ah-search-label");
+    const inputId = uid("ah-search-input");
 
     const fieldLabel = h("label", {
       class: "ah-sr-only",
@@ -77,12 +78,10 @@ export function createSearchBar({
       type: "search",
       name: "aihub-search",
       placeholder: safePlaceholder,
-      value: currentValue,
+      value: initialValue,
       maxlength: String(safeMaxLength),
       autocomplete: "off",
       spellcheck: "false",
-      enterkeyhint: "search",
-      "aria-labelledby": labelId,
       "aria-label": safeLabel
     });
 
@@ -91,23 +90,20 @@ export function createSearchBar({
       type: "button",
       "aria-label": "Clear search",
       title: "Clear search",
-      hidden: true
+      hidden: initialValue.length === 0
     });
 
-    const clearIcon = createIcon("x");
+    const clearIcon = createIcon("close");
 
-    if (!root || !field || !input || !clearButton) {
+    if (!root || !fieldLabel || !field || !input || !clearButton) {
       warn("Could not create Search Bar.");
       return null;
     }
 
     if (searchIcon) field.appendChild(searchIcon);
-
-    field.appendChild(input);
-
     if (clearIcon) clearButton.appendChild(clearIcon);
 
-    field.appendChild(clearButton);
+    field.append(input, clearButton);
     root.append(fieldLabel, field);
 
     scope = createScope();
@@ -116,32 +112,24 @@ export function createSearchBar({
       clearButton.hidden = input.value.length === 0;
     }
 
-    function emitSearch(force = false) {
+    function emitSearch() {
       if (destroyed || isComposing) return;
 
       const query = normalizeQuery(input.value);
 
-      if (!force && query === lastEmittedQuery) return;
+      if (query === lastEmittedQuery) return;
 
       lastEmittedQuery = query;
 
-      emit(root, "aihub:search", {
-        query
-      });
+      emit(root, "aihub:search", { query });
     }
 
-    const scheduleSearch = debounce(() => {
-      emitSearch();
-    }, safeDelay);
+    const scheduleSearch = debounce(emitSearch, safeDelay);
 
     function handleInput() {
-      currentValue = input.value;
-
       updateClearButton();
 
-      if (isComposing) return;
-
-      scheduleSearch();
+      if (!isComposing) scheduleSearch();
     }
 
     scope.listen(input, "input", handleInput);
@@ -153,13 +141,16 @@ export function createSearchBar({
 
     scope.listen(input, "compositionend", () => {
       isComposing = false;
-      currentValue = input.value;
       updateClearButton();
       scheduleSearch();
     });
 
-    scope.listen(input, "keydown", (event) => {
-      if (event.key !== "Enter" || isComposing) return;
+    scope.listen(input, "keydown", event => {
+      if (
+        event.key !== "Enter" ||
+        isComposing ||
+        event.isComposing
+      ) return;
 
       event.preventDefault();
       scheduleSearch.cancel();
@@ -172,17 +163,12 @@ export function createSearchBar({
       const hadValue = input.value.length > 0;
 
       input.value = "";
-      currentValue = "";
       updateClearButton();
 
-      if (hadValue) {
-        emitSearch();
-      }
+      if (hadValue) emitSearch();
 
       input.focus();
     });
-
-    updateClearButton();
 
     return {
       element: root,
@@ -199,12 +185,10 @@ export function createSearchBar({
           : "";
 
         scheduleSearch.cancel();
-
         input.value = next;
-        currentValue = next;
         updateClearButton();
 
-        if (options.emit === true) {
+        if (options?.emit === true) {
           emitSearch();
         } else {
           lastEmittedQuery = normalizeQuery(next);
@@ -221,12 +205,9 @@ export function createSearchBar({
         const hadValue = input.value.length > 0;
 
         input.value = "";
-        currentValue = "";
         updateClearButton();
 
-        if (hadValue) {
-          emitSearch();
-        }
+        if (hadValue) emitSearch();
 
         return true;
       },
@@ -243,11 +224,7 @@ export function createSearchBar({
 
         destroyed = true;
         scheduleSearch.cancel();
-
-        if (scope) {
-          scope.destroy();
-        }
-
+        scope.destroy();
         root.remove();
       }
     };
@@ -257,4 +234,4 @@ export function createSearchBar({
     warn("Could not create Search Bar.", error);
     return null;
   }
-        }
+       }
